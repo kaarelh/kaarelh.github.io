@@ -215,13 +215,13 @@ const QUESTIONS = [
     note: "Never officially confirmed. The leak describes a Mixture-of-Experts model: 16 experts of ~111B params each (~1.8T total), with ~280B parameters active per token. The primary article is paywalled; the-decoder.com has a free summary."
   },
   {
-    prompt: "What is the maximum total context (input + output tokens) per request for GPT-5 via the OpenAI API, as announced at its August 2025 launch?",
+    prompt: "What was the maximum total context (input + output tokens) per request for GPT-5 via the OpenAI API at its August 2025 launch?",
     unit: "tokens",
     answer: 400000,
     maxOOM: 3.5,     // context windows are common knowledge; range 128k–1M
     answerDisplay: "400,000 tokens (272,000 input + 128,000 output)",
     src: {label:"OpenAI — GPT-5 model reference (API docs)", url:"https://platform.openai.com/docs/models/gpt-5"},
-    note: "API caps total tokens at 400k (272k in / 128k out). The ChatGPT app exposes far less: ~8k (Free), 32k (Plus), 128k (Pro)."
+    note: "The API capped total tokens at 400k (272k in / 128k out). The ChatGPT app exposed far less at launch: ~8k (Free), 32k (Plus), 128k (Pro)."
   },
   {
     prompt: "What was the 50%-task-completion time horizon of GPT-2, per METR's \"Measuring AI Ability to Complete Long Tasks\" (March 2025)?",
@@ -230,7 +230,7 @@ const QUESTIONS = [
     maxOOM: 5,     // METR-specific; easy to be off by 1–2 OOM if you haven't seen the chart
     answerDisplay: "≈ 2 seconds",
     src: {label:"METR — Measuring AI Ability to Complete Long Tasks", url:"https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/"},
-    note: "On METR's task suite, GPT-2 (2019) sits at ~2 s, vs o3 at ~110 min in the same paper."
+    note: "On METR's task suite GPT-2 (2019) sits at ~2 s, GPT-3.5 at well under a minute, and GPT-4 (2023) at ~5 minutes — the early stretch of the exponential the paper made famous."
   },
   {
     prompt: "What was the 50%-task-completion time horizon of Claude 3.7 Sonnet, per METR's preliminary evaluation (Feb–Mar 2025)?",
@@ -251,7 +251,7 @@ const QUESTIONS = [
     note: "METR flags this as a lower bound: \"measurements above 16 hrs are unreliable with our current task suite\" — only a handful of >16 h tasks anchor the estimate. For comparison, Claude Opus 4.6 and GPT-5.2 (high) cluster around 5–6 h on the same page."
   },
   {
-    prompt: "What is the doubling time of frontier AI's 50% task horizon over 2019–2025, per METR?",
+    prompt: "What was the doubling time of frontier AI's 50% task-completion time horizon over 2019–2025, per METR's March 2025 paper?",
     unit: "seconds",
     answer: 18400000,
     maxOOM: 1.5,   // famous "~7 months"; doubling times should be near-exact
@@ -260,7 +260,7 @@ const QUESTIONS = [
     note: "~7 months (212 days) over the full 2019–2025 window; the 2024–2025 subset is faster (~118 days in the paper; METR's Jan 2026 'Time Horizon 1.1' update puts the post-2024 rate at ~3–3.5 months). The 80% horizon is ~5× shorter but trends similarly."
   },
   {
-    prompt: "What is the doubling time of GPU price-performance (FLOP/s per dollar), per Epoch AI's analysis of GPUs released 2006–2021?",
+    prompt: "What was the doubling time of GPU price-performance (FLOP/s per dollar) across GPUs released 2006–2021, per Epoch AI's analysis?",
     unit: "seconds",
     answer: 78900000,
     maxOOM: 1.5,   // doubling time; should be near-exact
@@ -314,7 +314,7 @@ const QUESTIONS = [
     note: "From a handful in early 2023 to 40 members (≈7% of Congress) by mid-2026, per the AIPN congressional-quote tracker. NB: 5.5 months describes the recent surge — at that rate, 40 back-extrapolates to a handful in early 2025, so it's roughly a ~2024–26 fit; the full 2023–26 window averages ~10–14 months per doubling. Most statements are bare awareness (his 'Level 0–1'); he counts only ~3 members actively championing existential safety, and cautions this 'law' is far less solid than METR's capability-doubling trend."
   },
   {
-    prompt: "Per McKinsey, projected capital investment in the global data-center value chain over 2025–2030 equals roughly what fraction of global GDP per year?",
+    prompt: "Per McKinsey's 2025 projection, capital investment in the global data-center value chain over 2025–2030 would equal roughly what fraction of global GDP per year?",
     unit: "(fraction)",
     answer: 0.01,
     maxOOM: 4,     // ballpark-able (0.1%–5%) but not common knowledge
@@ -338,10 +338,10 @@ const QUESTIONS = [
     answer: 2.1e25,
     answerDisplay: "≈ 2×10²⁵ FLOP",
     src: {label:"Epoch AI — Notable AI models", url:"https://epoch.ai/data/notable-ai-models"},
-    note: "Epoch's central estimate (~2×10²⁵); some lower-bound estimates are nearer 5×10²⁴. Over 30 models have now passed the 10²⁵ FLOP scale."
+    note: "Epoch's central estimate (~2×10²⁵); some lower-bound estimates are nearer 5×10²⁴. By mid-2025 over 30 models had passed the 10²⁵ FLOP scale."
   },
   {
-    prompt: "By what factor per year has the training compute of frontier AI models grown over 2010–2024, per Epoch AI?",
+    prompt: "By what factor per year did the training compute of frontier AI models grow over 2010–2024, per Epoch AI?",
     unit: "× per year",
     maxOOM: 2,
     answer: 4.5,
@@ -413,7 +413,7 @@ const QUESTIONS = [
     note: "Trained on >16,000 H100 GPUs; a dense (non-MoE) decoder-only transformer."
   },
   {
-    prompt: "Under the EU AI Act, the maximum fine for using a prohibited AI system is the greater of €35M or what fraction of a company's total worldwide annual turnover?",
+    prompt: "Under the EU AI Act (as adopted in 2024), the maximum fine for using a prohibited AI system is the greater of €35M or what fraction of a company's total worldwide annual turnover?",
     unit: "(fraction)",
     maxOOM: 2.5,
     answer: 0.07,
@@ -422,7 +422,7 @@ const QUESTIONS = [
     note: "Higher than GDPR's 4% ceiling. Lower tiers apply elsewhere (≤3% for most obligations, ≤1% for supplying incorrect information)."
   },
   {
-    prompt: "What was OpenAI's approximate annualized revenue run-rate by the end of 2025, per reporting?",
+    prompt: "What was OpenAI's approximate annualized revenue run-rate at the end of 2025, per its CFO?",
     unit: "USD",
     maxOOM: 4,
     answer: 20e9,
@@ -440,16 +440,16 @@ const QUESTIONS = [
     note: "$13B raised, led by ICONIQ. A later 2026 Series G reportedly valued the company at ~$380B."
   },
   {
-    prompt: "What is Microsoft's total committed investment in OpenAI (cumulative, as of 2025)?",
+    prompt: "As of late 2025, what was Microsoft's total committed investment in OpenAI (cumulative)?",
     unit: "USD",
     maxOOM: 3.5,
     answer: 13e9,
     answerDisplay: "≈ $13 billion",
     src: {label:"CNBC (Microsoft 10-Q reporting)", url:"https://www.cnbc.com/2025/10/29/microsoft-open-ai-investment-earnings.html"},
-    note: "~$11.6B funded as of Sept 2025. Separate from the $100B+ Microsoft has spent on the broader partnership including infrastructure."
+    note: "~$11.6B funded as of Sept 2025. Separate from the far larger sums Microsoft spent on infrastructure serving OpenAI."
   },
   {
-    prompt: "What is the headline planned investment in the Stargate Project, announced in January 2025?",
+    prompt: "What was the headline planned investment in the Stargate Project, as announced in January 2025?",
     unit: "USD",
     maxOOM: 3,
     answer: 500e9,
@@ -458,7 +458,7 @@ const QUESTIONS = [
     note: "$100B to deploy immediately. Backers: SoftBank, OpenAI, Oracle, MGX."
   },
   {
-    prompt: "Approximately how many weekly active users did ChatGPT have by the end of 2025, per OpenAI?",
+    prompt: "As of October 2025, approximately how many weekly active users did ChatGPT have, per OpenAI?",
     unit: "users",
     maxOOM: 3,
     answer: 800e6,
@@ -512,7 +512,7 @@ const QUESTIONS = [
     note: "Roughly 25M military + 52M civilian (including ~20M from war-related famine and disease). The USSR and China lost the most."
   },
   {
-    prompt: "How much did the United States spend to fight World War II (military costs), in inflation-adjusted dollars, per the Congressional Research Service?",
+    prompt: "How much did the United States spend to fight World War II (military costs), in inflation-adjusted (FY2011) dollars, per the Congressional Research Service?",
     unit: "USD (2011$)",
     maxOOM: 4,
     answer: 4.1e12,
@@ -548,7 +548,7 @@ const QUESTIONS = [
     note: "Up 9.4% — the steepest rise since 1988 — and about 2.5% of world GDP."
   },
   {
-    prompt: "How many states are parties to the Nuclear Non-Proliferation Treaty (NPT)?",
+    prompt: "As of 2025, how many states were parties to the Nuclear Non-Proliferation Treaty (NPT)?",
     unit: "states",
     maxOOM: 1.2,
     answer: 191,
@@ -566,13 +566,13 @@ const QUESTIONS = [
     note: "~12× China's $9.3B. Total global corporate AI investment was ~$252B; generative-AI private investment ~$34B."
   },
   {
-    prompt: "What was NVIDIA's data-center segment revenue for fiscal year 2025?",
+    prompt: "What was NVIDIA's data-center segment revenue for its fiscal year 2025 (ended January 2025)?",
     unit: "USD",
     maxOOM: 4,
     answer: 115e9,
     answerDisplay: "≈ $115 billion (+142% YoY)",
     src: {label:"NVIDIA — FY2025 results", url:"https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025"},
-    note: "The data-center segment is now the overwhelming majority of NVIDIA's revenue."
+    note: "The data-center segment was ~88% of NVIDIA's $130.5B total revenue that fiscal year."
   },
   {
     prompt: "How many NVIDIA H100 GPUs did xAI's \"Colossus\" cluster contain when first brought online in 2024?",
@@ -581,7 +581,7 @@ const QUESTIONS = [
     answer: 100000,
     answerDisplay: "100,000 H100 GPUs",
     src: {label:"xAI — Colossus", url:"https://x.ai/colossus"},
-    note: "Built in 122 days, then doubled to ~200,000; expanding toward 1M (≈550k+ GPUs by early 2026)."
+    note: "Built in 122 days, then doubled to ~200,000 GPUs within months. By mid-2025 Colossus 1 held ~230,000 GPUs (150k H100, 50k H200, 30k GB200), with the follow-on Colossus 2 site planned for 550,000+ Blackwell GPUs."
   },
   {
     prompt: "Approximately how many synapses are in an adult human brain (order-of-magnitude estimate)?",
@@ -593,7 +593,7 @@ const QUESTIONS = [
     note: "~86 billion neurons × ~1,000 synapses each. This is sometimes compared to AI parameter counts; one could hypothesize that we will get to AGI at around this many parameters."
   },
   {
-    prompt: "Per ESA, what has the International Space Station cost in total — development, assembly, and ten years of operations, across all partners?",
+    prompt: "Per ESA's estimate, what was the total cost of the International Space Station — development, assembly, and ten years of operations, across all partners?",
     unit: "EUR",
     maxOOM: 3.5,
     answer: 100e9,
@@ -629,7 +629,7 @@ const QUESTIONS = [
     note: "Assumes ~10²¹ ancestor brains alive at any time, each ~nematode-level. About 17 OOM above GPT-4-scale training. Given 10% weight in the report."
   },
   {
-    prompt: "Roughly how much total computation (in FLOP) does a human brain perform over a ~30-year lifetime — i.e. brain FLOP/s × seconds lived (the raw figure underlying Bio Anchors' 'lifetime anchor')?",
+    prompt: "According to Bio Anchors, roughly how much total computation (in FLOP) does a human brain perform over a ~30-year lifetime — the raw figure underlying the report's 'lifetime anchor'?",
     unit: "FLOP",
     maxOOM: 4,
     answer: 1e24,
@@ -638,7 +638,7 @@ const QUESTIONS = [
     note: "Cotra's Bio Anchors 'lifetime anchor' starts from this raw ~10²⁴ figure but shifts its median up to ~10²⁸ FLOP — arguing the raw number seems implausibly low (it would imply ~AlphaStar-level compute might suffice for TAI) and that ML learning is far less compute-efficient than human learning."
   },
   {
-    prompt: "In the AI 2027 takeoff forecast, what is the estimated AI R&D progress multiplier once a \"superhuman coder\" is reached?",
+    prompt: "In AI 2027's takeoff forecast (April 2025), what was the estimated AI R&D progress multiplier once a \"superhuman coder\" is reached?",
     unit: "× speedup",
     maxOOM: 2.5,
     answer: 5,
@@ -647,7 +647,7 @@ const QUESTIONS = [
     note: "Algorithmic progress ~5× faster than with humans alone. The multiplier climbs steeply at later milestones."
   },
   {
-    prompt: "In the AI 2027 takeoff forecast, what is the estimated AI R&D progress multiplier at the \"superhuman AI researcher\" (SAR) milestone?",
+    prompt: "In AI 2027's takeoff forecast (April 2025), what was the estimated AI R&D progress multiplier at the \"superhuman AI researcher\" (SAR) milestone?",
     unit: "× speedup",
     maxOOM: 3,
     answer: 25,
@@ -656,7 +656,7 @@ const QUESTIONS = [
     note: "An AI that does the best human AI researcher's job, but faster and in many parallel copies."
   },
   {
-    prompt: "In the AI 2027 takeoff forecast, what is the estimated AI R&D progress multiplier at the \"superintelligent AI researcher\" (SIAR) milestone?",
+    prompt: "In AI 2027's takeoff forecast (April 2025), what was the estimated AI R&D progress multiplier at the \"superintelligent AI researcher\" (SIAR) milestone?",
     unit: "× speedup",
     maxOOM: 3.5,
     answer: 250,
@@ -674,7 +674,7 @@ const QUESTIONS = [
     note: "Deliberately not the naive 'how much longer would my work take without AI?' measure, which workflow adaptation inflates to ~3–20×. The speed-up to overall AI progress is much smaller — ~1.15–1.2× — since engineering is only part of the labor, labor only one input to algorithmic progress, and algorithmic progress only ~60–80% of overall AI progress."
   },
   {
-    prompt: "Per Vladimir Nesov's post 'Slowdown After 2028' (May 2025), roughly how much compute (BF16 FLOP) was used to pretrain the 2024 frontier models such as Grok 3 and GPT-4.5 (on ~100K H100s)?",
+    prompt: "Per Vladimir Nesov's post 'Slowdown After 2028' (May 2025), roughly how much compute (BF16 FLOP) was used to pretrain the 2024 frontier models such as Grok 3 and GPT-4.5?",
     unit: "FLOP",
     maxOOM: 3.5,
     answer: 3e26,
@@ -683,7 +683,7 @@ const QUESTIONS = [
     note: "~100K H100s at ~1e15 BF16 FLOP/s each (~1e20 FLOP/s total), ~40% utilization, ~3.5-month run. For comparison, GPT-4 (2022) was ~2e25 on ~24K A100s."
   },
   {
-    prompt: "Per Vladimir Nesov's post 'Slowdown After 2028', roughly how many Blackwell chips will the 2026 Abilene (Stargate/OpenAI) site hold?",
+    prompt: "Per Vladimir Nesov's post 'Slowdown After 2028' (May 2025), roughly how many Blackwell chips was the Abilene (Stargate/OpenAI) site expected to hold in 2026?",
     unit: "chips",
     maxOOM: 2.5,
     answer: 450000,
@@ -692,16 +692,16 @@ const QUESTIONS = [
     note: "In GB200 NVL72 racks, ~2.5e15 BF16 FLOP/s per 2-die package, ~1.1e21 FLOP/s total."
   },
   {
-    prompt: "Per Vladimir Nesov's post 'Slowdown After 2028', the 2026 Abilene (Stargate) site will have enough compute for a pretraining run of roughly how big, in BF16 FLOP?",
+    prompt: "Per Vladimir Nesov's post 'Slowdown After 2028' (May 2025), the 2026 Abilene (Stargate) site was expected to have enough compute for a pretraining run of roughly how big, in BF16 FLOP?",
     unit: "FLOP",
     maxOOM: 3.5,
     answer: 4e27,
     answerDisplay: "≈ 4×10²⁷ BF16 FLOP",
     src: {label:"Vladimir Nesov — Slowdown After 2028 (LessWrong)", url:"https://www.lesswrong.com/posts/XiMRyQcEyKCryST8T/slowdown-after-2028-compute-rlvr-uncertainty-moe-data-wall"},
-    note: "Roughly 150× GPT-4's training compute, ~4 years later. The compute alone costs ~$22–28bn to build (~$4M per NVL72 rack)."
+    note: "About 200× GPT-4's training compute, four years later (the system's raw FLOP/s is ~160× larger). The compute alone would cost ~$22–28bn to build (~$4M per NVL72 rack, all-in)."
   },
   {
-    prompt: "Per Vladimir Nesov's post 'Slowdown After 2028', what is the projected build cost of an on-trend frontier training system in 2028?",
+    prompt: "Per Vladimir Nesov's post 'Slowdown After 2028' (May 2025), what was the projected build cost of an on-trend frontier training system in 2028?",
     unit: "USD",
     maxOOM: 3,
     answer: 140e9,
@@ -710,13 +710,13 @@ const QUESTIONS = [
     note: "Extrapolating ~2.35×/yr cost growth. The on-trend 2030 figure (~$770bn) is likely infeasible without a transformative AI payoff first."
   },
   {
-    prompt: "Per Vladimir Nesov's post 'Slowdown After 2028', a $140bn 2028 training system will have enough compute for a pretraining run of roughly how big, in BF16 FLOP?",
+    prompt: "Per Vladimir Nesov's post 'Slowdown After 2028' (May 2025), an on-trend 2028 frontier training system would have enough compute for a pretraining run of roughly how big, in BF16 FLOP?",
     unit: "FLOP",
     maxOOM: 3.5,
     answer: 5e28,
     answerDisplay: "≈ 5×10²⁸ BF16 FLOP",
     src: {label:"Vladimir Nesov — Slowdown After 2028 (LessWrong)", url:"https://www.lesswrong.com/posts/XiMRyQcEyKCryST8T/slowdown-after-2028-compute-rlvr-uncertainty-moe-data-wall"},
-    note: "About 2,000× the 2022 GPT-4 scale. Nesov argues funding can't sustain this pace past ~2029, so matching it again would take until ~2050 on price-performance gains alone."
+    note: "A ~$140bn system producing ~1.5×10²² BF16 FLOP/s — about 2,000× the 2022 GPT-4 system. Nesov argues funding can't sustain this pace past ~2029, so matching that scale-up again would take until ~2050 on price-performance gains alone."
   },
   {
     prompt: "Per Vladimir Nesov's post 'Slowdown After 2028' (citing SemiAnalysis), roughly what did a ~100,000-H100 training system cost to build, all-in?",
@@ -728,7 +728,7 @@ const QUESTIONS = [
     note: "The class of system used for the 2024 frontier runs (Grok 3, GPT-4.5)."
   },
   {
-    prompt: "In MIRI's Technical Governance Team draft international AI agreement (Nov 2025), above how many training FLOP is a training run outright prohibited (the 'Strict Threshold')?",
+    prompt: "In MIRI's Technical Governance Team draft international AI agreement (Nov 2025), above how many training FLOP would a training run be outright prohibited (the 'Strict Threshold')?",
     unit: "FLOP",
     maxOOM: 3.5,
     answer: 1e24,
@@ -737,7 +737,7 @@ const QUESTIONS = [
     note: "Roughly a million dollars of compute, and a bit below near-frontier models like DeepSeek-R1 (~4×10²⁴) and gpt-oss-120B (~5×10²⁴). Post-training is separately capped at 10²³ FLOP."
   },
   {
-    prompt: "In MIRI's draft international AI agreement, above how many training FLOP must a run be declared, pre-approved, and monitored (the 'Monitored Threshold')?",
+    prompt: "In MIRI's draft international AI agreement (Nov 2025), above how many training FLOP would a run have to be declared, pre-approved, and monitored (the 'Monitored Threshold')?",
     unit: "FLOP",
     maxOOM: 3.5,
     answer: 1e22,
@@ -746,7 +746,7 @@ const QUESTIONS = [
     note: "Runs between 10²² and 10²⁴ FLOP are permitted but watched (with a 'whitelist' barring post-agreement algorithmic innovations). Set high enough that ordinary computing won't trip it."
   },
   {
-    prompt: "In MIRI's draft international AI agreement, compute clusters above how many H100-equivalent GPUs would require registration and monitoring?",
+    prompt: "In MIRI's draft international AI agreement (Nov 2025), compute clusters above how many H100-equivalent GPUs would require registration and monitoring?",
     unit: "H100-equivalents",
     maxOOM: 3.5,
     answer: 16,
@@ -764,7 +764,7 @@ const QUESTIONS = [
     note: "Seth Lloyd's ~10¹²⁰ counts operations the universe could have performed up to now (Margolus–Levitin rate × its age). Its future is finite too, bounded by the cosmological (de Sitter) event-horizon entropy, ~10¹²². So whether you count past-to-date, the free-energy-limited future, or the horizon bound, the ultimate capacity is ~10¹²⁰–10¹²² ops — astronomically beyond any conceivable AI training run, so physics is not the binding constraint."
   },
   {
-    prompt: "Per Epoch AI's 'Algorithmic progress in language models' (2024), the compute needed to reach a fixed language-model performance level halves roughly how often (its halving time)?",
+    prompt: "Per Epoch AI's 'Algorithmic progress in language models' (2024), over 2012–2023 the compute needed to reach a fixed language-model performance level halved roughly how often?",
     unit: "seconds",
     maxOOM: 1.8,
     answer: 21000000,
@@ -788,7 +788,7 @@ const QUESTIONS = [
     answer: 242000,
     answerDisplay: "≈ 242,000 (up from ~102,000 in 2013)",
     src: {label:"Stanford HAI — 2025 AI Index (Research & Development)", url:"https://hai.stanford.edu/ai-index/2025-ai-index-report/research-and-development"},
-    note: "Roughly tripled over the decade. China produced the largest single-country share (~23%)."
+    note: "More than doubled over the decade (≈2.4×). China produced the largest single-country share (~23%)."
   },
   {
     prompt: "How many papers were submitted to NeurIPS 2024 (the largest ML conference)?",
@@ -809,7 +809,7 @@ const QUESTIONS = [
     note: "How much a model can 'think' invisibly with no externalized CoT. It doubles only ~every 373 days (~1 yr) — about half the speed of METR's with-CoT horizons (~182-day doubling) — so most gains since GPT-4 have come from externalized reasoning. Projected ~7 min by 2028, ~25 min by 2030. A lower bound on reasoning a CoT monitor can't see."
   },
   {
-    prompt: "Google Books has scanned roughly 30% of all books ever published. Roughly how many text tokens does the Google Books corpus contain?",
+    prompt: "As of 2019, Google Books had scanned roughly 30% of all books ever published. Roughly how many text tokens did its corpus contain?",
     unit: "tokens",
     maxOOM: 3.5,
     answer: 5e12,
@@ -827,22 +827,22 @@ const QUESTIONS = [
     note: "Children hear ~2–7M words/yr (~100M by age 13); across ~80 years of speech + reading, ~10⁸–10⁹. Frontier LLMs train on ~10¹³ tokens — 4–5 orders of magnitude more, despite humans learning language far more sample-efficiently."
   },
   {
-    prompt: "Over roughly 2023–2025, what has been the approximate doubling time of Anthropic's annualized revenue?",
+    prompt: "Over 2024 and 2025, what was the approximate doubling time of Anthropic's annualized revenue run-rate?",
     unit: "seconds",
     maxOOM: 2,
-    answer: 10500000,
-    answerDisplay: "≈ 1.1×10⁷ s (4 months; ≈ 8–10×/yr)",
+    answer: 9.7e6,
+    answerDisplay: "≈ 1×10⁷ s (≈ 3.7 months; ≈ 9–10×/yr)",
     src: {label:"Epoch AI — Anthropic vs OpenAI revenue", url:"https://epoch.ai/data-insights/anthropic-openai-revenue"},
-    note: "ARR ran ~$100M (2023) → ~$1B (Dec 2024) → ~$9B (end 2025) → ~$30B+ (2026). Epoch puts it at ~10×/yr since $1B (≈3.6-month doubling); a touch slower (~7×/yr) since mid-2025."
+    note: "Run-rate went ~$100M (end 2023) → ~$1B (end 2024) → ~$9B (end 2025), then ~$30B by spring 2026. Epoch fits ~10×/yr from the point it first reached $1B (90% CI 8–12×), slowing to ~7×/yr after mid-2025 — versus ~3.4×/yr for OpenAI."
   },
   {
-    prompt: "As of mid-2026, NVIDIA's market capitalization is roughly what fraction of total global household wealth (per UBS's Global Wealth Report)?",
+    prompt: "On December 31, 2025, NVIDIA's market capitalization was roughly what fraction of total global household wealth at that date (per UBS's Global Wealth Report)?",
     unit: "(fraction)",
     maxOOM: 2.5,
-    answer: 0.01,
-    answerDisplay: "≈ 0.01 (~1%): NVIDIA ~$4.8T ÷ ~$470T",
-    src: {label:"UBS Global Wealth Report 2025 (~$471T) + NVIDIA market cap", url:"https://www.ubs.com/global/en/media/display-page-ndp/en-20250618-gwr-2025.html"},
-    note: "NVIDIA became the world's most valuable company at ~$4.8–5.0T in mid-2026. It was ~0.5% of global wealth when worth ~$2.5T — the share roughly doubled as its market cap did."
+    answer: 0.0086,
+    answerDisplay: "≈ 0.009 (~0.9%): NVIDIA ≈ $4.5T ÷ ≈ $520T",
+    src: {label:"UBS Global Wealth Report 2026 (end-2025 wealth) + NVIDIA's year-end 2025 market cap", url:"https://www.ubs.com/global/en/media/display-page-ndp/en-20260630-gwr-2026.html"},
+    note: "NVIDIA ended 2025 as the world's most valuable company at ≈ $4.5T, up 38% on the year (it briefly topped $5T in late October 2025). UBS put global personal wealth at $471T for end-2024 and reported +10.8% growth in 2025, i.e. ≈ $520T at end-2025."
   },
   {
     prompt: "Per AI Impacts' discontinuous-progress investigation, the first nuclear weapons (1945) were a discontinuity equivalent to roughly how much progress at prior rates in the relative effectiveness of explosives?",
@@ -860,7 +860,7 @@ const QUESTIONS = [
     answer: 12600000000,
     answerDisplay: "≈ 1.3×10¹⁰ s (≈ 400 years of progress)",
     src: {label:"AI Impacts — Discontinuous progress in history", url:"https://aiimpacts.org/discontinuous-progress-in-history-an-update/"},
-    note: "Assuming the prior linear/exponential ship-size trend; under a hyperbolic fit it shrinks to ~11–13 years. It took ~40 years before a larger ship was built."
+    note: "416 years in tonnage against the prior exponential trend in Royal Navy ship sizes; under a hyperbolic fit it shrinks to ~11–13 years. No larger ship was built for ~40 years (until 1899)."
   },
   {
     prompt: "At early-2020s world growth rates, the world economy doubles roughly how often?",
@@ -887,7 +887,7 @@ const QUESTIONS = [
     answer: 0.019,
     answerDisplay: "≈ 0.019 (~1.9%/yr)",
     src: {label:"World Bank — GDP per capita growth (annual %)", url:"https://data.worldbank.org/indicator/NY.GDP.PCAP.KD.ZG"},
-    note: "Roughly world GDP growth (~3%) minus population growth (~1.1%). At ~2%/yr, average living standards double about every 35 years."
+    note: "Roughly world real GDP growth (~2.8% at market exchange rates) minus population growth (~0.9%). At ~2%/yr, average living standards double about every 35 years."
   },
   {
     prompt: "Per AI Impacts, computer chess took roughly how long to cross the human performance range — from beginner level (~800 Elo) to superhuman (surpassing the best human)?",
@@ -896,7 +896,7 @@ const QUESTIONS = [
     answer: 1550000000,
     answerDisplay: "≈ 1.5×10⁹ s (≈ 49 years; beginner → superhuman)",
     src: {label:"AI Impacts — Time for AI to cross the human range in chess", url:"https://aiimpacts.org/time-for-ai-to-cross-the-human-performance-range-in-chess/"},
-    note: "Human Elo spans ~800 (beginner) to ~2882 (best ever). After that it took only ~11+ more years to reach today's ~3600-Elo engines. The narrower median→best-human band was of course crossed faster than the full 49 years."
+    note: "From 1957 (Bernstein's program, ~800 Elo — human-beginner level) to 2006 (Rybka overtook the highest human rating). Human Elo spans ~800 to ~2882 (best ever). Engines kept climbing for at least another ~11 years after going superhuman; the narrower median→best-human band was of course crossed faster than the full 49 years."
   },
   {
     prompt: "Training from scratch by self-play, roughly how long did AlphaGo Zero take to surpass 'AlphaGo Lee' — the version that beat world champion Lee Sedol?",
@@ -908,12 +908,12 @@ const QUESTIONS = [
     note: "The curveball — but note this measures a different parameter than the chess question: as a research field, Go took ~47 years to cross the human range (Zobrist's 1968 program could just beat a beginner; AlphaGo beat professionals in 2015–16), almost identical to chess's ~49. What happened here is that a single later training run retraced the entire range from scratch — random play to beyond world champion — in days (crossing AlphaGo Lee's rating at ~36 h; the 72-h snapshot won 100–0; every prior AlphaGo surpassed by ~40 days). Once the method and compute exist, crossing the human range can take ~3 days."
   },
   {
-    prompt: "US prosecutors' 'Operation Gatekeeper' (Oct 2024–May 2025) charged the smuggling to China of roughly how many dollars' worth of export-controlled Nvidia H100/H200 GPUs?",
+    prompt: "In 'Operation Gatekeeper' (announced December 2025), US prosecutors charged a network with exporting or attempting to export roughly how many dollars' worth of Nvidia H100/H200 GPUs to China between October 2024 and May 2025?",
     unit: "USD",
     maxOOM: 3,
     answer: 160e6,
     answerDisplay: "≈ $160 million",
-    src: {label:"CNBC — $160M of Nvidia GPUs smuggled to China", url:"https://www.cnbc.com/2025/12/09/us-attorneys-office-southern-district-of-texas-prosecutors-nvidia-chips-h200-h100-smuggle-china.html"},
+    src: {label:"US Department of Justice — U.S. Authorities Shut Down Major China-Linked AI Tech Smuggling Network", url:"https://www.justice.gov/opa/pr/us-authorities-shut-down-major-china-linked-ai-tech-smuggling-network"},
     note: "Just one prosecuted ring. Broader estimates of advanced chips reaching China despite export controls run to ~$1B+ per quarter and tens-to-hundreds of thousands of GPUs, routed via Taiwan, Malaysia and others."
   },
   {
@@ -935,7 +935,7 @@ const QUESTIONS = [
     note: "The US and China together account for roughly 70% of global data-centre electricity."
   },
   {
-    prompt: "Per Epoch AI's Capabilities Index (early 2026), by how long do the best open-weight models lag the best closed/frontier models, on average?",
+    prompt: "In early 2026, by how long did the best open-weight models lag the best closed models on average, per Epoch AI's Capabilities Index?",
     unit: "seconds",
     maxOOM: 2,
     answer: 1.05e7,
@@ -944,7 +944,7 @@ const QUESTIONS = [
     note: "An earlier benchmark-based Epoch estimate put the gap at ~3–3.5 months. Among the smallest gaps yet measured — and most leading open-weight models are now Chinese, so this closely mirrors the US–China gap."
   },
   {
-    prompt: "Per Epoch AI's Capabilities Index, by how long have the best Chinese models lagged the US frontier, on average, since 2023?",
+    prompt: "Per Epoch AI's 2026 analysis of its Capabilities Index, by how long had the best Chinese models lagged the US frontier on average since 2023?",
     unit: "seconds",
     maxOOM: 1.8,
     answer: 1.84e7,
@@ -953,13 +953,13 @@ const QUESTIONS = [
     note: "Mirrors the open-vs-closed gap, since nearly all top Chinese models are open-weight. As of mid-2026 no Chinese model had matched OpenAI's o3."
   },
   {
-    prompt: "From Karpathy's original llm.c baseline (mid-2024) to early 2026, by roughly what factor has the modded-nanoGPT speedrun cut the wall-clock time to train a GPT-2-scale model (124M) to a fixed validation loss on 8×H100?",
+    prompt: "From Karpathy's llm.c baseline (May 2024) to the end of 2025, by roughly what factor did the modded-nanoGPT speedrun cut the wall-clock time to train a GPT-2-small-scale model (124M) to a fixed validation loss on 8×H100?",
     unit: "× speedup",
     maxOOM: 2,
-    answer: 25,
-    answerDisplay: "≈ 25× (from ~45 min to ~2 min; tokens 10B → <0.4B)",
+    answer: 24,
+    answerDisplay: "≈ 24× (45 min → 1.9 min)",
     src: {label:"Keller Jordan — modded-nanoGPT speedrun (GitHub)", url:"https://github.com/KellerJordan/modded-nanogpt"},
-    note: "A concrete, crowd-sourced measure of algorithmic + systems progress on a fixed task and fixed hardware. Most of the gain is fewer FLOP (better optimizer/architecture — e.g. the Muon optimizer — and data); non-FLOP tricks add only ~1.1×. Tracked/discussed on LessWrong ('Measuring the dark energy of AI progress')."
+    note: "A crowd-sourced measure of algorithmic progress on a fixed task and fixed hardware: the baseline needed 10B training tokens, later records well under 0.4B, so nearly all the gain is data/compute efficiency (the Muon optimizer, architecture tweaks, etc.) rather than hardware. The record kept falling in 2026 — under 40 seconds by August (~68×)."
   },
   {
     prompt: "Per Menlo Ventures' 'State of Generative AI in the Enterprise', roughly how much did enterprises spend on generative AI worldwide in 2025?",
@@ -971,13 +971,13 @@ const QUESTIONS = [
     note: "One of the cleaner industry-wide figures — 'generative AI market' estimates from research firms range wildly (~$20B–$100B+ for 2025) by definition. Grew ~3.2× year-over-year. For scale, the two leading labs alone (Anthropic + OpenAI) were a combined ~$55B annualized run-rate by April 2026."
   },
   {
-    prompt: "Per Forethought's takeoff analysis, if a future AI matched a human's capabilities, it would be roughly how many times LESS training-efficient (needing that many times more data/compute) than human learning?",
+    prompt: "Per Forethought's 'How quick and big would a software intelligence explosion be?' (Davidson & Houlden, 2025), an AI system able to fully automate AI R&D would be roughly how many times LESS training-efficient than human lifetime learning (their central toy estimate)?",
     unit: "×",
     maxOOM: 4,
-    answer: 1e5,
-    answerDisplay: "≈ 100,000× (10⁵) less training-efficient than a human",
+    answer: 1e4,
+    answerDisplay: "≈ 10,000× (4 OOMs; they put the plausible range at 2–6 OOMs)",
     src: {label:"Forethought — How quick and big would a software intelligence explosion be?", url:"https://www.forethought.org/research/how-quick-and-big-would-a-software-intelligence-explosion-be"},
-    note: "Forethought's illustrative figure (for a 'GPT-6'-scale model). This 'software overhang' is headroom a software intelligence explosion could exploit: they estimate ~2–6 orders of magnitude of efficiency gains before matching human lifetime learning, and ~6–16 OOMs before effective physical limits. Compare the ~10⁹ words a human hears/reads in a lifetime vs ~10¹³ training tokens for a frontier LLM."
+    note: "Their toy calculation: such a system ('ASARA') trained with ~10²⁸ FLOP, versus ~10²⁴ FLOP of human lifetime learning. That gap is headroom a software intelligence explosion could exploit — 2–6 OOMs of training-efficiency gains before matching human learning, then a further 4–10 OOMs before effective limits (6–16 OOMs in total)."
   },
   {
     prompt: "In Robin Hanson's 'growth modes' model, the world economy grew faster in each successive era — forager, then farming, then industry. From one era to the next, the growth rate sped up by roughly what factor on average (the geometric mean of his two mode-to-mode jumps)?",
@@ -995,10 +995,10 @@ const QUESTIONS = [
     answer: 111e12,
     answerDisplay: "≈ $111 trillion (current US$)",
     src: {label:"World Bank — GDP (current US$)", url:"https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"},
-    note: "The base anchor behind this set's 'fraction of GDP' questions: 1% of world GDP ≈ $1.1T/yr. US ≈ $29T, China ≈ $19T. In PPP terms the world total is ~$190T."
+    note: "The base anchor behind this set's 'fraction of GDP' questions: 1% of world GDP ≈ $1.1T/yr. US ≈ $29T, China ≈ $19T. In PPP terms the world total was ~$195T."
   },
   {
-    prompt: "Per Epoch AI's 'Will we run out of data?' (2024), what is the total effective stock of human-generated public text for LLM training (quality- and repetition-adjusted)?",
+    prompt: "Per Epoch AI's 'Will we run out of data?' (2024), what was the estimated total effective stock of human-generated public text for LLM training (quality- and repetition-adjusted)?",
     unit: "tokens",
     maxOOM: 3,
     answer: 3e14,
@@ -1016,7 +1016,7 @@ const QUESTIONS = [
     note: "Chinchilla (70B params × 1.4T tokens) beat the 4×-larger Gopher on the same compute budget. Deployed models are now deliberately 'overtrained' far past this ratio (Llama 3 8B: ~1,900 tokens/param) to buy cheaper inference."
   },
   {
-    prompt: "Per Epoch AI (2025), roughly how much energy does a typical ChatGPT (GPT-4o) text query consume?",
+    prompt: "Per Epoch AI's early-2025 estimate, roughly how much energy did a typical ChatGPT (GPT-4o) text query consume?",
     unit: "J",
     maxOOM: 4,     // the viral figure is 10x the truth; wide honest uncertainty
     answer: 1080,
@@ -1034,7 +1034,7 @@ const QUESTIONS = [
     note: "Epoch estimates prices for fixed performance fall 9–900×/yr depending on the task. Hardware price-performance improves ~30%/yr and energy efficiency ~40%/yr — most of the collapse is algorithms plus competition."
   },
   {
-    prompt: "Per AI 2027's compute forecast, roughly how many H100-equivalents of AI-relevant compute will exist globally by December 2027?",
+    prompt: "Per AI 2027's compute forecast (April 2025), roughly how many H100-equivalents of AI-relevant compute were projected to exist globally by December 2027?",
     unit: "H100-equivalents",
     maxOOM: 2.5,
     answer: 1e8,
@@ -1043,13 +1043,13 @@ const QUESTIONS = [
     note: "Grown ~2.25×/yr from ~10M H100e in March 2025, forecast bottom-up from the chip supply chain. For scale: xAI's first Colossus cluster was 0.1M H100s."
   },
   {
-    prompt: "Per Epoch AI, the world's installed stock of NVIDIA AI computing capacity has (as of 2025–26) been doubling roughly how often?",
+    prompt: "Per Epoch AI (January 2026), the total computing capacity of AI chips sold by all major designers (NVIDIA, Google, Amazon, AMD, Huawei), measured in H100-equivalents, grew over 2022–2025 with roughly what doubling time?",
     unit: "seconds",
     maxOOM: 1.5,   // doubling times should be near-exact
     answer: 1.84e7,
     answerDisplay: "≈ 1.8×10⁷ s (7 months)",
     src: {label:"Epoch AI — Global AI computing capacity is doubling every 7 months", url:"https://epoch.ai/data-insights/ai-chip-production"},
-    note: "≈3.3×/yr; the installed base passed ~15M H100-equivalents in 2026. Coincidentally the same ~7-month doubling as METR's task horizons — and the two compound: chips × chip-quality × algorithms."
+    note: "≈3.3×/yr, fitted to quarterly chip sales. NVIDIA accounted for over 60% of the total, with Google and Amazon most of the rest. (An earlier Epoch estimate for the installed stock of NVIDIA chips alone found a slower ~10-month doubling.) Coincidentally the same ~7 months as METR's original task-horizon doubling."
   },
   {
     prompt: "In the 2023 AI Impacts survey of 2,778 ML researchers (Grace et al.), what median probability did respondents assign to advanced AI causing 'extremely bad outcomes (e.g., human extinction)'?",
@@ -1061,7 +1061,7 @@ const QUESTIONS = [
     note: "38% of respondents gave ≥10% and one in ten gave ≥25%. The same survey's median date for high-level machine intelligence jumped 13 years earlier than in its 2022 edition."
   },
   {
-    prompt: "Roughly how much are Microsoft, Alphabet, Amazon, and Meta collectively planning to spend on capital expenditure in 2026 (overwhelmingly AI infrastructure), per analyst tallies as of early 2026?",
+    prompt: "As of early 2026, roughly how much were Microsoft, Alphabet, Amazon, and Meta collectively planning to spend on capital expenditure in 2026 (overwhelmingly AI infrastructure), per analyst tallies?",
     unit: "USD",
     maxOOM: 2,
     answer: 700e9,
@@ -1076,7 +1076,7 @@ const QUESTIONS = [
     answer: 165e9,
     answerDisplay: "$165 billion",
     src: {label:"TSMC — Expanding US investment to US$165 billion", url:"https://pr.tsmc.com/english/news/3210"},
-    note: "Six wafer fabs plus advanced-packaging and R&D facilities; the first Arizona fab entered volume production in late 2024. Later reporting discussed tripling toward ~$465B in tariff negotiations."
+    note: "Six wafer fabs plus advanced-packaging and R&D facilities; the first Arizona fab entered volume production in late 2024."
   },
   {
     prompt: "Per Woodruff's March 2026 analysis of METR data (contra Toby Ord's claim of exponentially rising agent costs): across frontier models from ~2023 through early 2026, the median cost ratio — inference cost of successful runs ÷ human cost for the same task, on tasks within ±0.1 OOM of each model's 50% time horizon — stayed roughly flat at what value?",
@@ -1100,13 +1100,13 @@ const QUESTIONS = [
     prompt: "How much electricity did the United States generate in 2024 (utility-scale, net), per the EIA?",
     unit: "J",
     maxOOM: 2.5,
-    answer: 1.5e19,
-    answerDisplay: "≈ 1.5×10¹⁹ J (~4,100 TWh)",
+    answer: 1.55e19,
+    answerDisplay: "≈ 1.55×10¹⁹ J (~4,300 TWh)",
     src: {label:"EIA — Electricity in the United States", url:"https://www.eia.gov/energyexplained/electricity/electricity-in-the-us-generation-capacity-and-sales.php"},
     note: "The denominator behind the data-center-share questions (4.4% in 2023 ≈ 180 TWh). US generation was roughly flat 2007–2020 before data centers and electrification resumed growth. World total ≈ 31,000 TWh."
   },
   {
-    prompt: "What is the measured HPL performance (Rmax, FP64) of El Capitan — the world's fastest classical supercomputer since late 2024 — per the TOP500 list?",
+    prompt: "As of the November 2025 TOP500 list, what was the measured HPL performance (Rmax, FP64) of El Capitan — the world's fastest supercomputer since its November 2024 debut?",
     unit: "FLOP/s",
     maxOOM: 2.5,
     answer: 1.8e18,
